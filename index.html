@@ -2918,7 +2918,9 @@ footer .fd{font-family:var(--f-display);font-size:22px;color:var(--ink)}
        "q": "51.5155,-0.2050",
        "place": "Portobello Road Market, London"
       }
-     ]
+     ],
+     "walk": "https://www.google.com/maps/dir/?api=1&origin=Notting+Hill+Gate+Underground+Station%2C+London&destination=Notting+Hill+Gate+Underground+Station%2C+London&travelmode=walking&waypoints=Hillgate+Village%2C+London%7CLancaster+Brew%2C+253+Portobello+Road%2C+London%7CLancaster+Road%2C+London%7CSt+Lukes+Mews%2C+London%7C280+Westbourne+Park+Road%2C+London%7C15B+Blenheim+Crescent%2C+London%7CElgin+Crescent%2C+London%7CWestbourne+Grove%2C+London",
+     "walkLabel": "Mapa spaceru po Notting Hill"
     },
     {
      "t": "11:00",
@@ -4885,7 +4887,7 @@ function dayHTML(D){
       (e.move?'<div class="move">'+chip(e.line,e.move)+'</div>':'')+
       (P?'<div class="title has-ph" data-ph="'+pid+'">'+esc(e.title)+'</div>':'<div class="title">'+esc(e.title)+'</div>')+
       (e.note?'<p class="note">'+esc(e.note)+'</p>':'')+
-      ((e.q||P)?'<div class="meta">'+(P?'<button class="ph" data-ph="'+pid+'" aria-expanded="false">'+svg('camera')+'Zdjęcie</button>':'')+(e.q?'<a class="map" href="'+esc(mapUrl(e.place||e.q))+'" target="_blank" rel="noopener">'+svg('pin')+'Pokaż na mapie</a>':'')+'</div>':'')+
+      ((e.q||P||e.walk)?'<div class="meta">'+(P?'<button class="ph" data-ph="'+pid+'" aria-expanded="false">'+svg('camera')+'Zdjęcie</button>':'')+(e.q?'<a class="map" href="'+esc(mapUrl(e.place||e.q))+'" target="_blank" rel="noopener">'+svg('pin')+'Pokaż na mapie</a>':'')+(e.walk?'<a class="map" href="'+esc(e.walk)+'" target="_blank" rel="noopener">'+svg('route')+(e.walkLabel?esc(e.walkLabel):'Trasa spaceru')+'</a>':'')+'</div>':'')+
       (P?'<figure class="photo" id="'+pid+'" data-img="'+esc(e.img)+'" hidden><img alt="'+esc(e.title)+'"><figcaption>Zdjęcie: <a href="'+esc(P.link)+'" target="_blank" rel="noopener">'+esc(P.credit)+' (autor i licencja)</a></figcaption></figure>':'')+
     '</div></li>';
   }).join('')+'</ol>';
